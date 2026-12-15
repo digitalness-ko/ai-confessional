@@ -464,6 +464,36 @@
       border-color: var(--border);
       color: var(--ink);
     }
+
+    /* Front page: centred hero, then black statement page */
+    .enter-overlay { display: block; padding: 0; }
+    .landing { width: 100%; max-width: none; display: block; }
+    .landing-hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 24px; }
+    .landing-hero .enter-title { margin-right: -0.3em; }
+    .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 14px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: #ecd3c2; }
+    .scroll-cue::after { content: ""; width: 1px; height: 28px; background: currentColor; opacity: .6; }
+    .statement { background: #000; color: #fff; text-align: left; min-height: 100vh; padding: 20px clamp(24px, 6.5vw, 96px) 96px; }
+    .statement-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(200px, 32%) minmax(0, 1fr); }
+    .statement-side { border-right: 1px solid #333; padding: 76px 32px 40px 0; }
+    .statement-main { padding: 76px 0 40px 48px; }
+    .statement-side h2 { font-size: 28px; font-weight: 400; line-height: 1.2; text-transform: uppercase; margin: 0 0 44px; }
+    .statement-side dt { font-size: 13px; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.03em; color: #8a8a8a; margin: 0 0 8px; }
+    .statement-side dd { font-size: 16px; line-height: 1.35; margin: 0 0 40px; }
+    .statement-main h3 { font-size: clamp(36px, 5.2vw, 72px); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; margin: -10px 0 32px; }
+    .statement-main p { font-size: 17px; line-height: 1.55; color: #f2f2f2; max-width: 68ch; margin: 0 0 20px; }
+    .statement-side h2, .statement-main h3 { font-family: "Didot", "Bodoni MT", "Times New Roman", Georgia, serif; }
+    .statement-side h2 { letter-spacing: 0.08em; }
+    .statement-main p, .statement-side dd { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .statement-main img { display: block; width: 100%; height: auto; margin: 40px 0; }
+    @media (max-width: 760px) {
+      .statement { padding-top: 0; }
+      .statement-inner { display: flex; flex-direction: column; }
+      .statement-main { order: 2; padding: 0 0 24px; }
+      .statement-side { display: contents; }
+      .statement-side h2 { order: 1; font-size: 20px; margin: 0; padding: 64px 0 36px; }
+      .statement-side dl { order: 3; border-top: 1px solid #333; padding: 40px 0 0; }
+      .statement-side dd { margin-bottom: 28px; }
+    }
   </style>
 
       <script>
@@ -552,6 +582,7 @@
 
   <div id="enter-overlay" class="enter-overlay" role="dialog" aria-labelledby="landing-title">
     <div class="landing">
+    <div class="landing-hero">
       <div class="enter-eyebrow">An installation in two rooms · Spatial previs</div>
       <h1 id="landing-title" class="enter-title">Event Horizon</h1>
       <p class="landing-lede">A confession, answered by ghosts</p>
@@ -559,21 +590,32 @@
         <button id="overlay-enter-btn" class="enter-btn" type="button">Click to Enter</button>
         <button id="overlay-tour-btn" class="enter-btn secondary" type="button">Guided Tour</button>
       </div>
-
-      <div class="landing-grid">
-        <section class="landing-col">
+      <a class="scroll-cue" href="#statement">Artist statement</a>
+    </div>
+    <section class="statement" id="statement" aria-label="Artist statement">
+      <div class="statement-inner">
+        <div class="statement-side">
           <h2>Artist statement</h2>
-          <p>Every machine that speaks to us is haunted. Not by a spirit, but by people.</p>
+          <dl>
+            <dt>Format</dt><dd>3D walkthrough of an installation in two rooms</dd>
+            <dt>Collaborators</dt><dd>Vanessa Ko, Piers Crosby, Rainer Stolle</dd>
+            <dt>Dates</dt><dd>September - December 2026</dd>
+            <dt>Credits</dt><dd>Goldsmiths University, AI in Creative Practice</dd>
+          </dl>
+        </div>
+        <div class="statement-main">
+          <h3>Every machine that speaks to us is haunted.</h3>
+          <p>Not by a spirit, but by people.</p>
           <p>You step into a small, warm room. There is no screen, only a microphone and an invitation to say what you have not said aloud. After a pause, a voice answers. It sounds like artificial intelligence.</p>
           <p>Behind the wall, a group of strangers has been listening. They argue, disagree, and offer stories of their own. Their conversation is condensed by AI into a single, fluent reply. What reaches you is a chorus compressed into one voice: many people, speaking as no one.</p>
+          <img src="assets/confessor-room.jpg" alt="The Confessor's pod, lit by candles beside a low sun">
           <p>Drawing on the idea of a séance, “ghosts in the machine”, or a confessional booth, <em>Event Horizon</em> asks who we are actually speaking to when we speak to AI. The intelligence we attribute to AI is the residue of collective human labour, from the writing it learned from to the workers who label its data. Mary L. Gray and Siddharth Suri call this ghost work. <em>Event Horizon</em> asks you to consider who is really answering you when you ask AI questions: is it the machine, other voices, or some other ghost entirely?</p>
           <p>It also challenges us to think about what is lost when disagreement and difference are smoothed into one coherent answer by AI. Here the understanding is real but plural, and the machine makes it sound like one. Haraway's sympoiesis, making-with, reminds us that nothing makes itself.</p>
           <p>Without a screen, attention returns to listening and to the pull of a voice. A familiar voice invites trust; trust invites attachment; attachment can be exploited. Who consented to lend it?</p>
           <p>The work offers no resolution, only a room: the comfort of being answered, and the slow realisation of who is answering.</p>
-          <p class="landing-note">MSc AI in Creative Practice, Goldsmiths.</p>
-        </section>
-
+        </div>
       </div>
+    </section>
     </div>
   </div>
 
@@ -2421,7 +2463,7 @@
       if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
       keys.clear();
       enterOverlay.classList.remove('dismissed');
-      enterOverlay.scrollTop = 0;
+      enterOverlay.scrollTop = document.querySelector('.landing-hero').offsetHeight;   // go straight to the artist statement
     });
     renderer.domElement.addEventListener('click', () => {
       if (IS_TOUCH) { enterOverlay.classList.add('dismissed'); return; }
