@@ -500,6 +500,7 @@
     // Sound files (relative to this page). Swap these to change the audio.
     window.EH_BED = 'assets/pod-ambient-bed.mp3';            // Confessor's room
     window.EH_CHATTER = 'assets/listeners-room-loop.mp3';    // Listeners' room
+    window.EH_QUESTION = 'assets/confessor-question.mp3';   // the question heard in the pod
   </script>
   <script type="importmap">
     {
@@ -2803,6 +2804,7 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
 
     async function runAsk(q) {
       askBusy = true;
+      if (questionVoice.isPlaying) questionVoice.stop();
       clearHeard();
       showSubtitle('Your question', `“${q}”`);
       const answerP = getAnswer(q);                  // ask while the light travels
@@ -2826,6 +2828,47 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
       askHistory.push({ q, a: res.answer });
       setTimeout(hideSubtitle, 4000);
       askBusy = false;
+    }
+
+    // -------------------------------------------------------------------------
+    // THE QUESTION: a recorded question, heard from the confessor's seat whenever
+    // you step into the pod. The bed dips under it, then the light carries it
+    // along the thread to the Listeners.
+    // -------------------------------------------------------------------------
+    const questionVoice = new THREE.PositionalAudio(audioListener);
+    questionVoice.position.set(-4.46, 1.0, -4.13);
+    scene.add(questionVoice);
+    questionVoice.setDistanceModel('inverse');
+    questionVoice.setRefDistance(1.3);
+    questionVoice.setRolloffFactor(1.6);
+    questionVoice.setLoop(false);
+    questionVoice.setVolume(1.0);
+    let questionReady = false, questionArmed = true, questionTimer = null, questionLastEnd = -1e9;
+    if (window.EH_QUESTION) {
+      loadDataAudio(window.EH_QUESTION, (buf) => { questionVoice.setBuffer(buf); questionReady = true; });
+    }
+    questionVoice.onEnded = function () {
+      this.isPlaying = false;
+      questionLastEnd = performance.now();
+      if (podBed.isPlaying && soundOn) rampBed(1, 2.5);
+      if (!askBusy && !pulseRun) sendPulse(1, 5.5);   // the question crosses to the other side
+    };
+    function playQuestion() {
+      questionTimer = null;
+      if (!questionReady || !audioStarted || !soundOn || askBusy || questionVoice.isPlaying || !inPod()) return;
+      if (podBed.isPlaying) rampBed(0.4, 0.8);
+      questionVoice.play();
+    }
+    function updateQuestion() {
+      const here = inPod();
+      if (here && questionArmed && !questionTimer && !askBusy && performance.now() - questionLastEnd > 15000) {
+        questionArmed = false;
+        questionTimer = setTimeout(playQuestion, 1500);
+      }
+      if (!here && camera.position.distanceTo(POD_C) > 3.2) {
+        questionArmed = true;                       // re-arm once you've stepped back out
+        if (questionTimer) { clearTimeout(questionTimer); questionTimer = null; }
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -2904,6 +2947,7 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
 
       // Ask feature: pulse, floating words, hint in the pod
       updatePulse();
+      updateQuestion();
       {
         const cpq = camera.position;
         const inLis = cpq.x > ANTE_X || (cpq.x > 0 && cpq.z < 1.0);
