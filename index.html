@@ -475,16 +475,16 @@
     .statement { background: #000; color: #fff; text-align: left; min-height: 100vh; padding: 20px clamp(24px, 6.5vw, 96px) 96px; }
     .statement-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(200px, 32%) minmax(0, 1fr); }
     .statement-side { border-right: 1px solid #333; padding: 76px 32px 40px 0; }
-    .statement-main { padding: 76px 0 40px 48px; }
+    .statement-main { padding: 76px clamp(32px, 11vw, 180px) 40px 48px; }
     .statement-side h2 { font-size: 28px; font-weight: 400; line-height: 1.2; text-transform: uppercase; margin: 0 0 44px; }
     .statement-side dt { font-size: 13px; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.03em; color: #8a8a8a; margin: 0 0 8px; }
     .statement-side dd { font-size: 16px; line-height: 1.35; margin: 0 0 40px; }
-    .statement-main h3 { font-size: clamp(36px, 5.2vw, 72px); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; margin: -10px 0 32px; }
+    .statement-main h3 { font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; margin: -8px 0 28px; }
     .statement-main p { font-size: 17px; line-height: 1.55; color: #f2f2f2; max-width: 68ch; margin: 0 0 20px; }
     .statement-side h2, .statement-main h3 { font-family: "Didot", "Bodoni MT", "Times New Roman", Georgia, serif; }
     .statement-side h2 { letter-spacing: 0.08em; }
     .statement-main p, .statement-side dd { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .statement-main img { display: block; width: 100%; height: auto; margin: 40px 0; }
+    .statement-main img { display: block; width: 100%; max-width: 460px; height: auto; margin: 40px 0; }
     @media (max-width: 760px) {
       .statement { padding-top: 0; }
       .statement-inner { display: flex; flex-direction: column; }
