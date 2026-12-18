@@ -889,7 +889,9 @@
       return tex;
     }
 
-    const SCRIM_PORTRAIT = 'assets/scrim-portrait.jpg';
+    // The scrim face is built into the page (not loaded from assets/) so it always shows,
+    // wherever the page is hosted. assets/scrim-portrait.jpg is the same image, for reference.
+    const SCRIM_PORTRAIT = 'data:image/jpeg;base64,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vSeYKa7bu9VpVx3qBZNjdauw3GQKn8+k8+jz6PPo8+jz6PPo8+jz6PPo8+jz6PPo8+jz6PPpfPo8+jz6RpsiqVwPMiYZ7GuSsZfsusEN8qlq66a4jZFYGmrdACoHu/n6028nDx4rAuomwSDWewKk5NUbuLf0rPeEpUMj1n3jcg1UlfIqqxyabRRRRRRRRRRUsT4OKuwvVyJ6uxPVqJ+a1bWTAFaUVx71ciuferkVz71ZW43DBNRucmkV9rVZWbFO873o873o873prSbqrS/Kc5p8MpGKnE9Hne9HnUedR51HnUedR51HnUedR51HnUedR51HnUed70vne9Hne9Hne9Hne9M8zk+9cj4pVoZ1lXgZ7VoafeNNax85AFXftHy1A8uWzmoZ7sqcE1XknDLnNULhweaoyzBaoT3ANUJZetULl8iqcj5qOiiiiiiiiiiilBwaswyVdhkq7FJ71ahfmr8U+O9XIrj3q3Fce9Wo7n3q1Hc+9WFuA3Wl8zvmnCXFL51HnUedSedSNID3pFkxTvOo86jzqPOo86jzqPOo86jzqPOo86jzqPOo86jzqXzqPOo86jzqPO96PO96xvEkXn2hPpWfoF1mMxk9K1nl461EZsd6oXdxluDVc3O1cE81VmufeqM0+e9UJpfeqkknvVWZ8iq5OaSiiiiiiiiiiiino2DVqKSrcUtXIpqtRze9Wo5/erUc/vVmO496sR3HvVhLn3qdLj3qTzvejzvejzvek873o86jzqPO96POo86jzqPOo86jzqPOo86jzqPOo86jzqPOo86jzqPO96PO96PO96PO96PO96PO96r30gkt3U+lc9pMnl3br0rXln96rPccdaozzcmqMtyR3qtJck96rPPUEkmaqyPVd2yaZRRRRRRRRRRRRRRUsb4q1HJVmOWrMcvvVmOb3qwk3vVhJ/ep0n96nS496mS496mW496f53vR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR53vTWuPeoJLjIIzWI8hgvs9iavPcZHWqr3GM81VlmzVSZ81VeSoHeoWeoXeoqKKKKKKKKKKKKKKKUHFSo9WEkqwklTpLU6TVOk1TLN71Ms/vUqz+9Srce9Srce9PE+e9L51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51HnUedR51IZ8d6Y1x71E1x71E0/vVC/flXFKtxuQHNQyy89agaWoJJKrO1Qs1RO1RE5pKKKKKKKKKKKKKKKKKUHFTI9TI9TLJUqy1MsvvUqzVKs1SLN71Is/vUiz+9SLP708T0vnUebR5tHm0ebR5tHm0ebR5tHm0ebR5tHm0ebR5tHm0ebR5tHnUedSGf3phuPeo2n96Y0/vUTTe9QTyb0Iqtbz8FSelEkvNQtJUTyVE71CzVExzSUUUUUUUUUUUUUUUUUUUoOKlV6kV6lWSpFkqRZakWWnrNTxN708Te9PE/vTxP704T+9OE9L53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vR53vSGf3ppn96aZ/emGf3phm96YZvemGb3pjS1VV9shpXk5qNnqNnqNmqMnNNoooooooooooooooooooopQcU8NTw9PD08SU8SU4S04S04TU4Te9OE3vThP70on96UT+9L9o96Xz/el8/3o873o873o873o873o873o873o873o873o8/3pPP8Aejz/AHpDP700z+9IZ/emmb3ppm96aZqaZfemmWmmSoWf580F6YWphamE0lFFFFFFFFFFFFFFFFFFFFFFLmlDUu+l8ylEtKJqUTe9L549aX7QPWl+0D1pftI9aPtI9aX7UPWj7UPWl+1j1o+1j1o+1j1pftg9aPtg9aPtg9aPtY9aPtg9aPtg9aT7WPWj7WPWj7WPWk+1D1o+1D1pPtI9aPtI9aT7QPWk+0D1pPPHrR53vTTNQZaaXzSb6QtSZpKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK//2Q==';
     function createGhostScrimTextures() {
       const w = 512, h = 640;
       const alphaC = makeCanvas(w, h);
@@ -2058,6 +2060,31 @@
       addFlickerLight(0xff7e30, 1.15, 5.0, 1.7, 4.6 + hx, HALO_Y - LANTERN_DROP - LANTERN_R * 1.16, -3.6 + hz, 0.07);
     }
 
+    // More low light in the Listeners' room: a ring of small floor lanterns round the
+    // mattress, and candle clusters along the walls, kept clear of the walking route
+    {
+      const ringGeo = new THREE.SphereGeometry(0.085, 14, 10);
+      const RING_N = 18;
+      for (let i = 0; i < RING_N; i++) {
+        const a = (i / RING_N) * Math.PI * 2 + 0.1;
+        const m = new THREE.Mesh(ringGeo, lanternMat);
+        m.scale.set(1, 1.25, 1);
+        m.position.set(4.6 + Math.cos(a) * 2.78, 0.1, -3.6 + Math.sin(a) * 2.78);
+        scene.add(m);
+      }
+      for (const a of [0.5, 3.6]) addFlickerLight(0xff8a3c, 0.8, 3.2, 1.8, 4.6 + Math.cos(a) * 2.9, 0.3, -3.6 + Math.sin(a) * 2.9, 0.06);
+      let seed = 777;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const clusters = [[10.3, -1.0], [10.3, -5.5], [9.6, -9.8], [5.6, -11.0], [1.1, -10.8], [6.6, 3.4]];
+      for (const [cx, cz] of clusters) {
+        const n = 3 + Math.floor(rnd() * 4);
+        for (let k = 0; k < n; k++) {
+          scene.add(createCandle(cx + (rnd() - 0.5) * 0.5, 0, cz + (rnd() - 0.5) * 0.5, 0.08 + Math.pow(rnd(), 1.6) * 0.45, 0.02 + rnd() * 0.012));
+        }
+      }
+      for (const [cx, cz] of [clusters[1], clusters[4]]) addFlickerLight(0xff7a2c, 0.9, 3.6, 1.8, cx, 0.35, cz, 0.3);
+    }
+
     // Passage to the Listeners: a soft velvet runner from the right doorway to the
     // mattress, edged with small paper lanterns on the floor (the Confessor gets candles)
     {
@@ -2236,57 +2263,153 @@
     }
 
     // -------------------------------------------------------------------------
-    // Guided Tour Spline
+    // Guided Tour: a walk at a person's pace, never through a wall.
+    // Starts outside facing the entrance, stops at the scrim, follows the candles
+    // into the pod and looks around, walks back out, crosses to the Listeners,
+    // circles them, watches the sun, loops back round the room and returns to
+    // face the entrance again: a full circle.
     // -------------------------------------------------------------------------
-    const tourPosCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.0, EYE_HEIGHT, 8.6),    // 0. Outside
-      new THREE.Vector3(0.0, EYE_HEIGHT, 5.4),    // 1. Approaching the threshold
-      new THREE.Vector3(0.0, EYE_HEIGHT, 3.4),    // 2. In the antechamber, scrim ahead
-      new THREE.Vector3(-1.1, EYE_HEIGHT, 3.0),   // 3. Turning to the left doorway
-      new THREE.Vector3(-2.6, EYE_HEIGHT, 3.0),   // 4. Through the left doorway
-      new THREE.Vector3(-4.3, EYE_HEIGHT, 1.4),   // 5. Following the candles
-      new THREE.Vector3(-4.75, EYE_HEIGHT, -2.5), // 6. Inside the Confessor pod
-      new THREE.Vector3(-5.2, EYE_HEIGHT, 0.5),   // 7. Stepping back out
-      new THREE.Vector3(-2.6, EYE_HEIGHT, 3.05),  // 8. Back through the left doorway
-      new THREE.Vector3(0.0, EYE_HEIGHT, 3.3),    // 9. Across the antechamber
-      new THREE.Vector3(2.6, EYE_HEIGHT, 3.0),    // 10. Through the right doorway
-      new THREE.Vector3(3.3, EYE_HEIGHT, 0.8),    // 11. Down the lantern passage
-      new THREE.Vector3(2.0, EYE_HEIGHT, -2.2),   // 12. Framing the Listeners
-      new THREE.Vector3(2.2, EYE_HEIGHT, -7.0),   // 13. Past the mattress
-      new THREE.Vector3(1.6, EYE_HEIGHT, -10.4),  // 14. The sunset edge
-    ]);
-
-    const tourLookCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.0, 1.65, 3.0),
-      new THREE.Vector3(0.0, 1.65, 1.3),
-      new THREE.Vector3(0.0, 1.7, 1.3),
-      new THREE.Vector3(-2.6, 1.4, 3.0),
-      new THREE.Vector3(-4.3, 0.6, 1.4),
-      new THREE.Vector3(-4.6, 1.1, -3.6),
-      new THREE.Vector3(-4.46, 0.8, -4.13),
-      new THREE.Vector3(-3.5, 1.4, 2.8),
-      new THREE.Vector3(0.0, 1.6, 3.0),
-      new THREE.Vector3(2.6, 1.5, 3.0),
-      new THREE.Vector3(3.4, 1.0, 0.6),
-      new THREE.Vector3(4.6, 1.2, -3.6),
-      new THREE.Vector3(4.6, 1.0, -3.6),
-      new THREE.Vector3(2.4, 1.3, -12.0),
-      new THREE.Vector3(0.0, 1.35, -45.0),
-    ]);
+    const TOUR_SPEED = 0.7;          // metres per second: a slow, unhurried walk
+    const TOUR_ACCEL = 1.4;          // seconds to get up to speed / slow to a stop
+    const TOUR_PAUSE = 1.4;          // pauses are held this much longer than written
+    const tp = (x, z) => new THREE.Vector3(x, EYE_HEIGHT, z);
+    const lk = (x, y, z) => new THREE.Vector3(x, y, z);
+    // Route stops. look: pause here and turn the head to each target in turn [target, seconds].
+    // gaze: how to look while walking from this stop on ('ahead', 'down' for the candles, or a target).
+    // ch: chapter caption from this stop on.
+    const tourRoute = [
+      { p: tp(0, 8.6), look: [[lk(0, 1.8, 4.2), 2.5]], gaze: 'ahead', ch: 0 },
+      { p: tp(0, 6.2) },
+      { p: tp(0, 4.2), gaze: lk(0, 1.75, 1.32), ch: 1 },
+      { p: tp(0, 3.25), look: [[lk(0, 1.75, 1.32), 1.3], [lk(-2.0, 1.55, 3.0), 0.9]], gaze: 'ahead' },
+      { p: tp(-1.0, 3.0) },
+      { p: tp(-2.0, 3.0), gaze: 'ahead', ch: 2 },
+      { p: tp(-2.4, 2.98) },
+      { p: tp(-3.4, 2.55) },
+      { p: tp(-4.4, 1.5) },
+      { p: tp(-5.2, 0.45), look: [[lk(-4.6, 1.25, -3.6), 7.0]], sound: 'question', ch: 3 },   // at the pod's doorway: the question is asked
+      { p: tp(-4.4, 1.5), gaze: 'ahead', ch: 4 },
+      { p: tp(-3.4, 2.55) },
+      { p: tp(-2.4, 2.98) },
+      { p: tp(-2.0, 3.0), gaze: 'ahead' },
+      { p: tp(-0.9, 3.05) },
+      { p: tp(0.9, 3.05) },
+      { p: tp(2.0, 3.0), ch: 5 },
+      { p: tp(2.45, 2.9) },
+      { p: tp(3.0, 1.7) },
+      { p: tp(3.55, 0.45) },
+      { p: tp(5.0, 0.55), gaze: lk(4.6, 0.6, -3.6) },
+      { p: tp(6.9, -0.3) },
+      { p: tp(8.0, -1.7), look: [[lk(4.6, 0.55, -3.6), 4.2], [lk(3.6, 0.5, -2.4), 3.0], [lk(4.6, 2.9, -3.6), 2.6]] },
+      { p: tp(8.45, -3.7) },
+      { p: tp(7.45, -5.95), gaze: 'ahead', ch: 6 },
+      { p: tp(6.9, -8.5), look: [[lk(0, 2.0, -52), 1.6], [lk(4.6, 1.4, -3.6), 0.9]] },
+      { p: tp(4.6, -9.1), gaze: 'ahead', ch: 7 },
+      { p: tp(2.1, -8.4) },
+      { p: tp(1.05, -6.2) },
+      { p: tp(0.95, -3.0) },
+      { p: tp(1.35, -0.6) },
+      { p: tp(2.95, 0.9) },
+      { p: tp(3.0, 2.1) },
+      { p: tp(2.45, 2.92) },
+      { p: tp(2.0, 3.0) },
+      { p: tp(0.9, 3.1) },
+      { p: tp(0, 3.45) },
+      { p: tp(0, 4.2) },
+      { p: tp(0, 6.2) },
+      { p: tp(0, 8.6), look: [[lk(0, 1.8, 4.2), 3.0]] },    // back at the start, turned round to face the entrance
+    ];
 
     const tourChapters = [
-      { t: 0.0,  name: 'Outside · Threshold', desc: 'Red velvet curtains and beeswax tapers' },
-      { t: 0.12, name: 'The Antechamber',     desc: 'A small dim room: the scrim ahead, two doorways' },
-      { t: 0.19, name: 'Side A · The Confessor', desc: 'A candle path to a soft, womb-like pod' },
-      { t: 0.52, name: 'Back to the Fork',    desc: 'Two rooms that never see each other' },
-      { t: 0.64, name: 'Side B · The Listeners', desc: 'A lantern passage to six screened nooks' },
-      { t: 0.9,  name: 'The Sunset',          desc: 'One horizon, shared by both rooms' },
+      { name: 'Outside · Threshold', desc: 'Velvet curtains and beeswax tapers' },
+      { name: 'The Antechamber', desc: 'A faded face on the scrim, and two doorways' },
+      { name: 'Side A · The Confessor', desc: 'Following the candles to the pod' },
+      { name: 'The Pod', desc: 'A soft, womb-like booth, seen from its doorway' },
+      { name: 'Back to the Fork', desc: 'Out by the candles, across to the other door' },
+      { name: 'Side B · The Listeners', desc: 'Six people lying in their nooks' },
+      { name: 'The Sunset', desc: 'One horizon, shared by both rooms' },
+      { name: 'Back to the Threshold', desc: 'A full circle, facing the entrance' },
     ];
+
+    // Smooth walking line through every stop, measured by distance
+    const tourPath = new THREE.CatmullRomCurve3(tourRoute.map((r) => r.p), false, 'centripetal', 0.5);
+    const TOUR_SAMPLES = 6000;
+    const tourLen = new Float32Array(TOUR_SAMPLES + 1);
+    {
+      const a = new THREE.Vector3(), b = new THREE.Vector3();
+      tourPath.getPoint(0, a);
+      for (let i = 1; i <= TOUR_SAMPLES; i++) {
+        tourPath.getPoint(i / TOUR_SAMPLES, b);
+        tourLen[i] = tourLen[i - 1] + a.distanceTo(b);
+        a.copy(b);
+      }
+    }
+    const tourLenAtStop = (i) => tourLen[Math.round((i / (tourRoute.length - 1)) * TOUR_SAMPLES)];
+    function tourPointAt(dist, out) {
+      let lo = 0, hi = TOUR_SAMPLES;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tourLen[mid] < dist) lo = mid; else hi = mid; }
+      const span = tourLen[hi] - tourLen[lo] || 1;
+      const u = (lo + (dist - tourLen[lo]) / span) / TOUR_SAMPLES;
+      return tourPath.getPoint(Math.min(1, Math.max(0, u)), out);
+    }
+
+    // Timeline: walking legs between pauses, and head turns at each pause
+    const tourSteps = [];
+    {
+      let gaze = 'ahead', ch = 0, legStart = 0;
+      const pushLeg = (i0, i1) => {
+        const s0 = tourLenAtStop(i0), s1 = tourLenAtStop(i1), len = s1 - s0;
+        if (len < 0.01) return;
+        // gaze/chapter changes inside the leg, by distance
+        const marks = [];
+        for (let k = i0; k < i1; k++) {
+          if (tourRoute[k].gaze !== undefined) gaze = tourRoute[k].gaze;
+          if (tourRoute[k].ch !== undefined) ch = tourRoute[k].ch;
+          marks.push({ s: tourLenAtStop(k), gaze, ch });
+        }
+        tourSteps.push({ type: 'walk', s0, s1, T: len / TOUR_SPEED + TOUR_ACCEL, marks });
+      };
+      tourRoute.forEach((r, i) => {
+        if (r.look || i === tourRoute.length - 1) {
+          if (i > legStart) pushLeg(legStart, i);
+          if (r.ch !== undefined) ch = r.ch;
+          if (r.look) r.look.forEach(([target, secs], j) => tourSteps.push({ type: 'look', s: tourLenAtStop(i), target, T: secs * TOUR_PAUSE, ch, sound: j === 0 ? r.sound : undefined }));
+          legStart = i;
+        }
+      });
+    }
+    const TOUR_DURATION = tourSteps.reduce((t, st) => t + st.T, 0);
+    // The Listeners' canopy hangs low at its edge: never let the head pass through the fabric
+    function tourKeepUnderCanopy(pos) {
+      const dx = pos.x - 4.6, dz = pos.z + 3.6, r = Math.hypot(dx, dz);
+      const b = ((Math.atan2(dz, dx) * 180 / Math.PI) + 360) % 360;   // fabric covers bearings 72..297
+      if (b < 72 || b > 297 || r >= 3.3) return;
+      const maxR = Math.sqrt(Math.max(0, 3.25 * 3.25 - Math.pow((EYE_HEIGHT + 0.2 - 0.85) / 0.96, 2)));
+      if (r > maxR && r < 3.3) {           // in the band where the head would hit the fabric: step out past it
+        const k = 3.3 / (r || 1);
+        pos.x = 4.6 + dx * k; pos.z = -3.6 + dz * k;
+      }
+    }
+    // distance along a leg after t seconds: speed up, steady walk, slow to a stop
+    function legDistance(st, t) {
+      const len = st.s1 - st.s0, ta = TOUR_ACCEL, v = TOUR_SPEED;
+      const cruise = st.T - 2 * ta;
+      if (cruise <= 0) { const k = t / st.T; return len * (k * k * (3 - 2 * k)); }
+      if (t < ta) return 0.5 * (v / ta) * t * t;
+      if (t < ta + cruise) return 0.5 * v * ta + v * (t - ta);
+      const r = st.T - t;
+      return len - 0.5 * (v / ta) * r * r;
+    }
 
     let tourActive = false;
     let tourProgress = 0;
-    const TOUR_DURATION = 34; // seconds
+    let tourClock = 0;
+    let tourSoundDone = null;
     const tempLookTarget = new THREE.Vector3();
+    const tourAhead = new THREE.Vector3();
+    const tourHead = new THREE.Quaternion();
+    const tourWantHead = new THREE.Quaternion();
+    const tourLookHelper = new THREE.Camera();   // cameras look down -z, like the view
 
     function startTour() {
       if (document.pointerLockElement === renderer.domElement) {
@@ -2295,6 +2418,13 @@
       enterOverlay.classList.add('dismissed');
       tourActive = true;
       tourProgress = 0;
+      tourClock = 0;
+      tourSoundDone = null;
+      tourPointAt(0, camera.position);
+      tourLookHelper.position.copy(camera.position);
+      tourLookHelper.lookAt(tourRoute[0].look[0][0]);
+      tourHead.copy(tourLookHelper.quaternion);
+      camera.quaternion.copy(tourHead);
       document.body.classList.add('touring');
       btnTour.classList.add('active');
       tourBtnLabel.textContent = 'Stop Tour';
@@ -2839,8 +2969,8 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
     questionVoice.position.set(-4.46, 1.0, -4.13);
     scene.add(questionVoice);
     questionVoice.setDistanceModel('inverse');
-    questionVoice.setRefDistance(1.3);
-    questionVoice.setRolloffFactor(1.6);
+    questionVoice.setRefDistance(2.6);
+    questionVoice.setRolloffFactor(0.9);
     questionVoice.setLoop(false);
     questionVoice.setVolume(1.0);
     let questionReady = false, questionArmed = true, questionTimer = null, questionLastEnd = -1e9;
@@ -2856,6 +2986,13 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
     function playQuestion() {
       questionTimer = null;
       if (!questionReady || !audioStarted || !soundOn || askBusy || questionVoice.isPlaying || !inPod()) return;
+      if (podBed.isPlaying) rampBed(0.4, 0.8);
+      questionVoice.play();
+    }
+    function playQuestionForTour() {
+      if (!questionReady || !soundOn || askBusy || questionVoice.isPlaying) return;
+      if (audioListener.context.state !== 'running') audioListener.context.resume().catch(() => {});
+      if (questionTimer) { clearTimeout(questionTimer); questionTimer = null; }
       if (podBed.isPlaying) rampBed(0.4, 0.8);
       questionVoice.play();
     }
@@ -2975,24 +3112,57 @@ Return only JSON: {"listeners": ["", "", "", "", "", ""], "answer": ""}`;
 
       // Camera Movement: Guided Tour vs First-Person Walk
       if (tourActive) {
-        tourProgress += dt / TOUR_DURATION;
-        if (tourProgress >= 1.0) {
-          tourProgress = 1.0;
+        tourClock += Math.min(dt, 0.1);
+        tourProgress = tourClock / TOUR_DURATION;
+        if (tourClock >= TOUR_DURATION) {
           stopTour();
         } else {
-          // Smooth ease-in-out
-          const eased = tourProgress < 0.5
-            ? 2 * tourProgress * tourProgress
-            : 1 - Math.pow(-2 * tourProgress + 2, 2) / 2;
-          tourPosCurve.getPointAt(eased, camera.position);
-          tourLookCurve.getPointAt(eased, tempLookTarget);
-          camera.lookAt(tempLookTarget);
-
-          // Update chapter caption
-          let currentChapter = tourChapters[0];
-          for (const ch of tourChapters) {
-            if (eased >= ch.t) currentChapter = ch;
+          // find where we are in the timeline
+          let t = tourClock, st = tourSteps[0];
+          for (const step of tourSteps) { st = step; if (t < step.T) break; t -= step.T; }
+          let chapter = st.ch || 0;
+          if (st.type === 'walk') {
+            const d = st.s0 + legDistance(st, Math.min(t, st.T));
+            tourPointAt(d, camera.position);
+            resolveCollisions(camera.position);   // walls, curtains, mattress, pod shell are solid
+            tourKeepUnderCanopy(camera.position);
+            let mark = st.marks[0];
+            for (const m of st.marks) if (d >= m.s - 0.001) mark = m;
+            chapter = mark.ch;
+            // a gentle step rhythm while walking
+            const moving = Math.min(1, t / TOUR_ACCEL, (st.T - t) / TOUR_ACCEL);
+            camera.position.y += Math.sin(d * Math.PI * 2 / 1.4) * 0.018 * Math.max(0, moving);
+            // where the eyes go: down the path, down at the candles, or at something
+            if (mark.gaze === 'ahead' || mark.gaze === 'down') {
+              tourPointAt(Math.min(d + 4.0, tourLen[TOUR_SAMPLES]), tourAhead);
+              if (tourAhead.distanceTo(camera.position) < 0.5) tourAhead.copy(camera.position).add(new THREE.Vector3(0, 0, -1));
+              tourAhead.y = EYE_HEIGHT - 0.05;
+              tempLookTarget.copy(tourAhead);
+            } else {
+              tempLookTarget.copy(mark.gaze);
+            }
+          } else {
+            if (st.sound === 'question' && tourSoundDone !== st) { tourSoundDone = st; playQuestionForTour(); }
+            tourPointAt(st.s, camera.position);
+            resolveCollisions(camera.position);
+            tourKeepUnderCanopy(camera.position);
+            tempLookTarget.copy(st.target);
           }
+          // turn the head smoothly towards it, like a person would
+          tourLookHelper.position.copy(camera.position);
+          tourLookHelper.lookAt(tempLookTarget);
+          tourWantHead.copy(tourLookHelper.quaternion);
+          {
+            const ang = tourHead.angleTo(tourWantHead);
+            if (ang > 1e-4) {
+              const eased = ang * (1 - Math.exp(-dt * (st.type === 'look' ? 1.3 : 1.0)));
+              const step = Math.min(eased, 0.52 * dt);          // never faster than ~30 deg/s
+              tourHead.slerp(tourWantHead, Math.min(1, step / ang));
+            }
+          }
+          camera.quaternion.copy(tourHead);
+
+          const currentChapter = tourChapters[chapter] || tourChapters[0];
           tourZoneNameEl.textContent = currentChapter.name;
           tourZoneDescEl.textContent = currentChapter.desc;
         }
